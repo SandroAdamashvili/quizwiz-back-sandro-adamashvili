@@ -23,7 +23,8 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'username' => ['required', 'min:3', 'unique:users,username'],
+            // , 'unique:users,username'
+            'username' => ['required', 'min:3'],
             'email' => ['required', 'email', 'unique:users,email'],
             'password' => ['required', Password::min(3), 'confirmed']
         ];
