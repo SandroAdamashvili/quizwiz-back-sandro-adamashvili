@@ -15,5 +15,8 @@ class RegisterController extends Controller
         $user = User::create($validatedAttributes);
 
         Auth::login($user);
+
+        $request->session()->regenerate();
+
     }
 }
