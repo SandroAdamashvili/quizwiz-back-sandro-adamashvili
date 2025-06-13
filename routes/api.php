@@ -12,15 +12,17 @@ Route::middleware(['guest'])->group(function () {
     Route::post('signup', RegisterController::class);
     Route::post('login', [SessionController::class, 'login']);
 
-    
-});
-
-Route::post('/forgot-password', [ResetPasswordController::class, 'sendResetLink']);
+    Route::post('/forgot-password', [ResetPasswordController::class, 'sendResetLink']);
     Route::post('/reset-password', [ResetPasswordController::class, 'resetPassword']);
+});
 
 Route::middleware('auth:sanctum')->group(function () {
-    // Route::get('/')
+    Route::post('/logout', [SessionController::class, 'logout']);
 });
+
+Route::get('/user', function (Request $request) {
+        return $request->user();
+    });
 
 Route::get('/email/verify/{id}/{hash}', VerifyEmailController::class)
     ->middleware(['auth:sanctum', 'signed'])

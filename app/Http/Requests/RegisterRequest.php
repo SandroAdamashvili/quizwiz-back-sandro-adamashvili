@@ -24,9 +24,9 @@ class RegisterRequest extends FormRequest
     {
         return [
             // , 'unique:users,username'
-            'username' => ['required', 'min:3'],
-            'email'    => ['required', 'email:dns', 'unique:users,email'],
-            'password' => ['required', Password::min(3), 'confirmed'],
+            'username' => ['required', 'min:3', 'max:50'],
+            'email'    => ['required', 'email:dns', 'unique:users,email', 'max:255'],
+            'password' => ['required', Password::min(3), 'confirmed', 'max:100'],
         ];
     }
 }
