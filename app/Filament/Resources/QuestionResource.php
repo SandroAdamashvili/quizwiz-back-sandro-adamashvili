@@ -5,8 +5,6 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\QuestionResource\Pages;
 use App\Filament\Resources\QuestionResource\RelationManagers\AnswersRelationManager;
 use App\Models\Question;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -22,19 +20,7 @@ class QuestionResource extends Resource
     public static function form(Form $form): Form
     {
         return $form
-            ->schema([
-                Select::make('quiz_id')
-                    ->relationship('quiz', 'title')
-                    ->label('Quiz')
-                    ->searchable()
-                    ->preload()
-                    ->required(),
-                Textarea::make('question_text')
-                    ->label('Question Text')
-                    ->required()
-                    ->maxLength(500)
-                    ->columnSpanFull(),
-            ]);
+            ->schema(Question::getForm());
     }
 
     public static function table(Table $table): Table

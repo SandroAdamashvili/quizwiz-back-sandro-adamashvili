@@ -4,9 +4,6 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\AnswerResource\Pages;
 use App\Models\Answer;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\Toggle;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -23,22 +20,7 @@ class AnswerResource extends Resource
     public static function form(Form $form): Form
     {
         return $form
-            ->schema([
-                Select::make('question_id')
-                    ->relationship('question', 'question_text')
-                    ->label('Question')
-                    ->searchable()
-                    ->preload()
-                    ->required(),
-                Textarea::make('answer_text')
-                    ->label('Answer Text')
-                    ->required()
-                    ->maxLength(500)
-                    ->columnSpanFull(),
-                Toggle::make('is_correct')
-                    ->label('Is Correct')
-                    ->default(false),
-            ]);
+            ->schema(Answer::getForm());
     }
 
     public static function table(Table $table): Table
