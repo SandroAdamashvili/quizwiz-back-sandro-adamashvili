@@ -62,7 +62,7 @@ class AppServiceProvider extends ServiceProvider
             return (new MailMessage)
                 ->view('mail', [
                     'user' => $notifiable->username,
-                    'url' => $url,
+                    'url'  => $url,
                 ]);
         });
     }
