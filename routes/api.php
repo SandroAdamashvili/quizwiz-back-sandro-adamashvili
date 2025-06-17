@@ -7,7 +7,6 @@ use App\Http\Controllers\VerifyEmailController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-
 Route::middleware(['guest'])->group(function () {
     Route::post('signup', RegisterController::class);
     Route::post('login', [SessionController::class, 'login']);
@@ -21,8 +20,8 @@ Route::middleware('auth:sanctum')->group(function () {
 });
 
 Route::get('/user', function (Request $request) {
-        return $request->user();
-    });
+    return $request->user();
+});
 
 Route::get('/email/verify/{id}/{hash}', VerifyEmailController::class)
     ->middleware(['auth:sanctum', 'signed'])

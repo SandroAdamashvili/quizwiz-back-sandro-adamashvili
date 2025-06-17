@@ -23,7 +23,8 @@ class SessionController extends Controller
         $request->session()->regenerate();
     }
 
-    public function logout(Request $request) {
+    public function logout(Request $request)
+    {
         auth('web')->logout();
 
         $request->session()->invalidate();

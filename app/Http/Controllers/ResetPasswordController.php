@@ -12,11 +12,12 @@ use Illuminate\Support\Str;
 
 class ResetPasswordController extends Controller
 {
-    public function sendResetLink(Request $request) {
+    public function sendResetLink(Request $request)
+    {
         $request->validate(['email' => ['required', 'email']]);
 
         $user = User::where('email', $request->email)->first();
-        if (!$user) {
+        if (! $user) {
             return response()->json(['message' => "User with this email doesn't exist"], 404);
         }
 
@@ -27,13 +28,14 @@ class ResetPasswordController extends Controller
             : response()->json(['message' => __($status)], 422);
     }
 
-    private function updateUserPassword(User $user, string $password) {
-        if(Hash::check($password, $user->password)) {
+    private function updateUserPassword(User $user, string $password)
+    {
+        if (Hash::check($password, $user->password)) {
             return response()->json(['message' => 'New password must be different from the current one.'], 422);
         }
 
         $user->forceFill([
-            'password' => Hash::make($password)
+            'password' => Hash::make($password),
         ])->setRememberToken(Str::random(60));
 
         $user->save();
@@ -43,7 +45,8 @@ class ResetPasswordController extends Controller
         return null;
     }
 
-    public function resetPassword(ResetPasswordRequest $request) {
+    public function resetPassword(ResetPasswordRequest $request)
+    {
         $status = Password::reset(
             $request->only('email', 'password', 'password_confirmation', 'token'),
             function (User $user, string $password) {
