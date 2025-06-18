@@ -1,9 +1,13 @@
 <?php
 
+use App\Http\Controllers\QuizController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\ResetPasswordController;
 use App\Http\Controllers\SessionController;
+use App\Http\Controllers\SettingController;
 use App\Http\Controllers\VerifyEmailController;
+use App\Models\Category;
+use App\Models\Quiz;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -20,8 +24,16 @@ Route::middleware('auth:sanctum')->group(function () {
 });
 
 Route::get('/user', function (Request $request) {
-    return $request->user();
+    return response()->json([
+        'user' => $request->user(),
+        'quizzes_count' => Quiz::all()->count(),
+        'categories_count' => Category::all()->count(),
+    ]);
 });
+
+Route::get('/quizzes', [QuizController::class, 'index']);
+
+Route::get('/settings', SettingController::class);
 
 Route::get('/email/verify/{id}/{hash}', VerifyEmailController::class)
     ->middleware(['auth:sanctum', 'signed'])
