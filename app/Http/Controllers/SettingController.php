@@ -22,7 +22,7 @@ class SettingController extends Controller
             'social' => [
                 'facebook' => $settings['facebook_url'] ?? null,
                 'linkedin' => $settings['linkedin_url'] ?? null,
-            ]
+            ],
         ]);
     }
 }

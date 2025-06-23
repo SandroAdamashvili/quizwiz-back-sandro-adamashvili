@@ -19,15 +19,15 @@ class QuizController extends Controller
 
         $levels = Level::all()->map(function ($level) {
             return [
-                'id' => $level->id,
-                'name' => $level->name,
+                'id'    => $level->id,
+                'name'  => $level->name,
                 'color' => $level->color,
             ];
         });
 
         $categories = Category::all()->map(function ($category) {
             return [
-                'id' => $category->id,
+                'id'   => $category->id,
                 'name' => $category->name,
             ];
         });
@@ -39,12 +39,12 @@ class QuizController extends Controller
                 AllowedFilter::exact('level_id'),
                 AllowedFilter::callback('myQuizzes', function ($query, $value) use ($user) {
                     if ($value && $user) {
-                        $query->whereHas('results', fn($q) => $q->where('user_id', $user->id));
+                        $query->whereHas('results', fn ($q) => $q->where('user_id', $user->id));
                     }
                 }),
                 AllowedFilter::callback('notCompleted', function ($query, $value) use ($user) {
                     if ($value && $user) {
-                        $query->whereDoesntHave('results', fn($q) => $q->where('user_id', $user->id));
+                        $query->whereDoesntHave('results', fn ($q) => $q->where('user_id', $user->id));
                     }
                 }),
             ])
@@ -54,38 +54,38 @@ class QuizController extends Controller
         $quizzesObj = $quizQuery->getCollection()->map(function ($quiz) use ($user) {
             $quizResult = null;
             $totalScore = $quiz->questions
-                ->flatMap(fn($question) => $question->answers)
+                ->flatMap(fn ($question) => $question->answers)
                 ->where('is_correct', true)
                 ->count();
 
             if ($user) {
                 $quizResult = $quiz->results()->where('user_id', $user->id)->first();
-            };
+            }
 
             return [
-                'id' => $quiz->id,
-                'title' => $quiz->title,
-                'image' => asset('storage/' . $quiz->image),
+                'id'             => $quiz->id,
+                'title'          => $quiz->title,
+                'image'          => asset('storage/' . $quiz->image),
                 'total_attempts' => $quiz->total_attempts,
-                'level' => [
-                    'name' => $quiz->level->name,
+                'level'          => [
+                    'name'  => $quiz->level->name,
                     'color' => $quiz->level->color,
                 ],
-                'categories' => $quiz->categories?->pluck('name') ?? [],
-                'total_time' => $quizResult->time_taken ?? null,
-                'completed' => $quizResult ? true : false,
-                'score' => $quizResult ? $quizResult->score : null,
+                'categories'     => $quiz->categories?->pluck('name') ?? [],
+                'total_time'     => $quizResult->time_taken ?? null,
+                'completed'      => $quizResult ? true : false,
+                'score'          => $quizResult ? $quizResult->score : null,
                 'date_completed' => $quizResult ? $quizResult->created_at : null,
-                'total_score' => $totalScore,
+                'total_score'    => $totalScore,
             ];
         });
 
         return response()->json([
-            'data' => $quizzesObj,
-            'current_page' => $quizQuery->currentPage(),
+            'data'           => $quizzesObj,
+            'current_page'   => $quizQuery->currentPage(),
             'has_more_pages' => $quizQuery->hasMorePages(),
-            'levels' => $levels,
-            'categories' => $categories,
+            'levels'         => $levels,
+            'categories'     => $categories,
         ]);
     }
 }
