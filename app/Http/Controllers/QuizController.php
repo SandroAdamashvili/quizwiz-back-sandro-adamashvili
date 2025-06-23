@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Filters\CategoryFilter;
+use App\Http\Resources\CategoryResource;
+use App\Http\Resources\LevelResource;
+use App\Http\Resources\QuizResource;
 use App\Models\Category;
 use App\Models\Level;
 use App\Models\Quiz;
@@ -17,20 +20,8 @@ class QuizController extends Controller
     {
         $user = Auth::user();
 
-        $levels = Level::all()->map(function ($level) {
-            return [
-                'id'    => $level->id,
-                'name'  => $level->name,
-                'color' => $level->color,
-            ];
-        });
-
-        $categories = Category::all()->map(function ($category) {
-            return [
-                'id'   => $category->id,
-                'name' => $category->name,
-            ];
-        });
+        $levels = LevelResource::collection(Level::all());
+        $categories = CategoryResource::collection(Category::all());
 
         $quizQuery = QueryBuilder::for(Quiz::with('questions.answers', 'level', 'categories'))
             ->allowedFilters([
@@ -51,34 +42,7 @@ class QuizController extends Controller
             ->allowedSorts(['title', 'created_at', 'total_attempts'])
             ->paginate(9);
 
-        $quizzesObj = $quizQuery->getCollection()->map(function ($quiz) use ($user) {
-            $quizResult = null;
-            $totalScore = $quiz->questions
-                ->flatMap(fn ($question) => $question->answers)
-                ->where('is_correct', true)
-                ->count();
-
-            if ($user) {
-                $quizResult = $quiz->results()->where('user_id', $user->id)->first();
-            }
-
-            return [
-                'id'             => $quiz->id,
-                'title'          => $quiz->title,
-                'image'          => asset('storage/' . $quiz->image),
-                'total_attempts' => $quiz->total_attempts,
-                'level'          => [
-                    'name'  => $quiz->level->name,
-                    'color' => $quiz->level->color,
-                ],
-                'categories'     => $quiz->categories?->pluck('name') ?? [],
-                'total_time'     => $quizResult->time_taken ?? null,
-                'completed'      => $quizResult ? true : false,
-                'score'          => $quizResult ? $quizResult->score : null,
-                'date_completed' => $quizResult ? $quizResult->created_at : null,
-                'total_score'    => $totalScore,
-            ];
-        });
+        $quizzesObj = QuizResource::collection($quizQuery->getCollection());
 
         return response()->json([
             'data'           => $quizzesObj,
