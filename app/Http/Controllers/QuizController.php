@@ -6,6 +6,7 @@ use App\Http\Filters\CategoryFilter;
 use App\Http\Resources\CategoryResource;
 use App\Http\Resources\LevelResource;
 use App\Http\Resources\QuizResource;
+use App\Models\Answer;
 use App\Models\Category;
 use App\Models\Level;
 use App\Models\Quiz;
@@ -59,7 +60,7 @@ class QuizController extends Controller
                 'total_attempts'  => $quiz->total_attempts,
                 'max_time'        => $quiz->max_time,
                 'completed'       => $quizCompleted,
-                'instructions' => $quiz->instructions,
+                'instructions'    => $quiz->instructions,
             ],
             'similar' => QuizResource::collection($similarQuizzes),
         ]);
@@ -170,10 +171,9 @@ class QuizController extends Controller
 
     private function calculateTotalScore(Quiz $quiz): int
     {
-        return $quiz->questions
-            ->flatMap(fn ($question) => $question->answers)
-            ->where('is_correct', true)
-            ->count();
+        return Answer::whereHas('question', function ($query) use ($quiz) {
+            $query->where('quiz_id', $quiz->id);
+        })->where('is_correct', true)->count();
     }
 
     private function calculateUserScore(Quiz $quiz, array $submittedAnswers): int
