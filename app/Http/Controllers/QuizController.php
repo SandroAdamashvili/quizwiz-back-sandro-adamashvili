@@ -59,6 +59,7 @@ class QuizController extends Controller
                 'total_attempts'  => $quiz->total_attempts,
                 'max_time'        => $quiz->max_time,
                 'completed'       => $quizCompleted,
+                'instructions' => $quiz->instructions,
             ],
             'similar' => QuizResource::collection($similarQuizzes),
         ]);
@@ -195,7 +196,7 @@ class QuizController extends Controller
         return $score;
     }
 
-    private function createQuizResult(User $user, Quiz $quiz, int $score, int $timeTaken)
+    private function createQuizResult(?User $user, Quiz $quiz, int $score, int $timeTaken)
     {
         if ($user && $user->hasVerifiedEmail()) {
             QuizResult::create([

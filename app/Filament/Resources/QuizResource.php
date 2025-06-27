@@ -34,10 +34,12 @@ class QuizResource extends Resource
                 FileUpload::make('image')
                     ->label('Quiz Image')
                     ->image()
-                    ->maxSize(1024 * 1024 * 2),
+                    ->maxSize(1024 * 1024 * 2)
+                    ->required(),
                 TextInput::make('max_time')
                     ->numeric()
-                    ->label('Estimated time (minutes)'),
+                    ->label('Estimated time (minutes)')
+                    ->required(),
 
                 Select::make('level_id')
                     ->relationship('level', 'name')
@@ -49,6 +51,9 @@ class QuizResource extends Resource
                     ->searchable()
                     ->multiple()
                     ->required(),
+                Textarea::make('instructions')
+                    ->maxLength(1000)
+                    ->required(),
             ]);
     }
 
@@ -57,12 +62,13 @@ class QuizResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('title'),
-                TextColumn::make('description'),
+                TextColumn::make('description')->limit(30),
                 TextColumn::make('max_time'),
                 TextColumn::make('level.name'),
                 TextColumn::make('categories.name'),
                 TextColumn::make('total_attempts')
                     ->label('Attempts'),
+                TextColumn::make('instructions')->limit(30),
             ])
             ->filters([
                 //

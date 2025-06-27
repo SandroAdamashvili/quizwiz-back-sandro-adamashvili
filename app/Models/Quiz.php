@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Quiz extends Model
 {
-    protected $fillable = ['title', 'description', 'image', 'total_points', 'max_time', 'level_id', 'total_attempts'];
+    protected $fillable = ['title', 'description', 'instructions', 'image', 'total_points', 'max_time', 'level_id', 'total_attempts'];
 
     public function level(): BelongsTo
     {
