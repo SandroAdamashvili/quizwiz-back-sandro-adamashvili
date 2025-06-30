@@ -86,6 +86,7 @@ class QuizController extends Controller
             'total_attempts'  => $quiz->total_attempts,
             'max_time'        => $quiz->max_time,
             'completed'       => $user && $quiz->results()->where('user_id', $user->id)->exists(),
+            'total_score'     => $this->calculateTotalScore($quiz),
             'questions'       => $quiz->questions->map(function ($question) {
                 return [
                     'id'                    => $question->id,
