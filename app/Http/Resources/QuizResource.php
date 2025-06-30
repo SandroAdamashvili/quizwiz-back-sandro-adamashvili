@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Auth;
@@ -39,7 +40,7 @@ class QuizResource extends JsonResource
             'total_time'     => $quizResult->time_taken ?? null,
             'completed'      => $quizResult ? true : false,
             'score'          => $quizResult ? $quizResult->score : null,
-            'date_completed' => $quizResult ? $quizResult->created_at : null,
+            'date_completed' => $quizResult ? Carbon::parse($quizResult->created_at)->format('d M, Y') : null,
             'total_score'    => $totalScore,
         ];
     }

@@ -24,6 +24,9 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::get('/user', UserController::class);
 
 Route::get('/quizzes', [QuizController::class, 'index']);
+Route::get('/quizzes/{quiz}', [QuizController::class, 'show']);
+Route::get('/quizzes/{quiz}/start', [QuizController::class, 'start']);
+Route::post('/quizzes/{quiz}/submit', [QuizController::class, 'submit']);
 
 Route::get('/settings', SettingController::class);
 
