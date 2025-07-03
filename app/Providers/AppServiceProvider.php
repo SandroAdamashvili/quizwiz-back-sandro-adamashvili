@@ -49,6 +49,7 @@ class AppServiceProvider extends ServiceProvider
                 ->view('mail', [
                     'user' => $notifiable->username,
                     'url'  => $customUrl,
+                    'text' => "You're almost there! To complete your sign up, please verify your email address.",
                 ]);
         });
 
@@ -63,6 +64,7 @@ class AppServiceProvider extends ServiceProvider
                 ->view('mail', [
                     'user' => $notifiable->username,
                     'url'  => $url,
+                    'text' => "You're almost there! To reset your password, please verify your email address.",
                 ]);
         });
     }
