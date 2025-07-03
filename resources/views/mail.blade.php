@@ -15,7 +15,7 @@
         <h2 style="font-size: 2.5rem; font-weight: 700; text-align:center; margin: 0;">
             Verify your email address to get started</h2>
         <p style="width: 100%; text-align:left; padding-left:0.688rem; margin:0;">Hi {{ $user }},</p>
-        <p style="margin: 0;">You're almost there! To complete your sign up, please verify your email address.</p>
+        <p style="margin: 0;">{{ $text }}</p>
         <a href="{{ $url }}"
             style="padding: 0.625rem 1.5rem; background-color: #4B69FD; color: white; border-radius: 0.625rem; text-decoration:none; font-weight:600;">Verify
             now</a>
