@@ -7,6 +7,16 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Document</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Raleway:wght@100..900&display=swap');
+
+        body {
+            font-family: "Inter", sans-serif;
+        }
+
+        h2 {
+            font-family: "Raleway", sans-serif;
+        }
+
         @media only screen and (max-width: 480px) {
             .container {
                 width: 90% !important;
@@ -32,7 +42,7 @@
 <body style="background-color: #f3f4f6; margin: 0; padding: 0; text-align: center;">
     <div class="container"
         style="max-width: 455px; width: 100%; margin: 0 auto; padding: 40px 0 200px 0; text-align: center;">
-        <img src="{{ asset('/assets/quizwiz.png') }}" alt="quizwiz logo" style="max-width: 150px; margin-bottom: 24px">
+        <img src="{{ asset('/assets/quizwiz.png') }}" alt="quizwiz logo" style="max-width: 73px; margin-bottom: 24px">
         <h2 style="font-size: 40px; font-weight: bold; text-align: center; margin: 0; margin-bottom: 26px">
             Verify your email address to get started
         </h2>
