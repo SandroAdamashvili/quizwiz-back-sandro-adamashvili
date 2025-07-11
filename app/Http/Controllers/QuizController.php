@@ -134,7 +134,7 @@ class QuizController extends Controller
 
     private function getFilteredQuizzes($user)
     {
-        return QueryBuilder::for(Quiz::with('questions.answers', 'level', 'categories'))
+        return QueryBuilder::for(Quiz::with('questions.answers', 'level', 'categories')->whereHas('questions.answers', fn ($q) => $q->where('is_correct', true)))
             ->allowedFilters([
                 AllowedFilter::partial('title'),
                 AllowedFilter::custom('category_id', new CategoryFilter),
